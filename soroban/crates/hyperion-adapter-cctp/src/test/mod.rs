@@ -17,6 +17,7 @@
 mod capability;
 
 mod admin;
+mod annotate;
 mod circle;
 mod fee_accounting;
 mod inbound;

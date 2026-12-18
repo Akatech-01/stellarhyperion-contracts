@@ -49,6 +49,7 @@ mod storage;
 // Public so that the rail interface this adapter was built against is readable from outside it,
 // and so the deploy tooling can generate bindings for the same shapes rather than a second
 // transcription of them.
+pub mod annotate;
 pub mod rail;
 pub mod types;
 
