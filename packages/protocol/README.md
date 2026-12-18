@@ -703,3 +703,14 @@ size limits (`limitExceeded`, `invalidLimit`), and integer value range (`negativ
 `tryFromHexLength`, `tryToHexLength`, `tryFormatGroupedHex`, `tryConcatBytesLength`,
 `tryBigIntToBytes`, `tryBigIntToBytesLength`, `tryAsciiToBytes`, `tryAsciiToBytesLength` and
 `trySlice`.
+
+## Consumer version compatibility report
+
+`assessConsumerCompatibility(archive, consumer)` and `assessConsumerVersionCompatibility(archive, interfaces, consumerVersion)` compare a digest-pinned SDK archive descriptor against a documented minimum consumer interface strictly offline, without contacting package or chain registries.
+
+```ts
+const report = assessConsumerVersionCompatibility(pinnedArchive, documentedInterfaces, "1.1.0");
+console.log(formatConsumerCompatibilityReport(report));
+```
+
+The report verifies exact SemVer ordering against `minimumSdkVersion`, package identity, subpath exports (including `.d.ts` declarations, module format, symbol inventory, and packaged archive file presence when `files` is supplied), and optional capabilities. Capabilities marked `"gated"` are always listed in `missingOptionalCapabilities` with `reason: "gated"` and are never advertised as supported.
