@@ -792,3 +792,5 @@ export function formatRegistryDiffReport(report: RegistryDiffReport): string {
   }
   return `${lines.join("\n")}\n`;
 }
+
+export * from "./consumer-compat.js";
