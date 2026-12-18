@@ -5,13 +5,14 @@
 //! guessing why the rail they wanted vanished, and "Allbridge is over its hourly limit, here is
 //! how much headroom is left" is a far better answer than an empty list.
 
-use hyperion_core::{HyperionError, RouteKind};
-use soroban_sdk::testutils::Address as _;
+use hyperion_core::{HyperionError, RouteKind, DEFAULT_FLOW_WINDOW_LEDGERS};
+use soroban_sdk::testutils::{Address as _, Ledger as _};
 use soroban_sdk::Address;
 
 use super::doubles::evm_destination;
 use super::setup::{World, EVM_DECIMALS, FEE_BPS, FLOW_LIMIT, HUNDRED};
 use crate::types::{AdminAction, Destination, OutboundRequest, RouteConfig, RouteQuote};
+use crate::HyperionRouterClient;
 
 fn quote_for(quotes: &soroban_sdk::Vec<RouteQuote>, route: RouteKind) -> RouteQuote {
     quotes
@@ -447,7 +448,7 @@ fn after_idle_windows_elapse_first_fresh_quote_restores_headroom_per_route() {
         .flow_available,
         FLOW_LIMIT
     );
-            }
+}
 
 #[test]
 fn quote_example_distinguishes_never_configured_disabled_and_unsupported() {
@@ -476,16 +477,18 @@ fn quote_example_distinguishes_never_configured_disabled_and_unsupported() {
     assert_eq!(disabled.reason, HyperionError::RouteDisabled as u32);
 
     // 3) Unsupported on this deployment for paid bridging (or not offered as paid)
-    assert!(!HyperionRouterClient::new(&w.env, &w.router_id).supports_paid_route(&RouteKind::AxelarGmp)
-        || !quote_for(
-            &w.router()
-                .quote_routes(&w.token_id, &HUNDRED, &EVM_DECIMALS),
-            RouteKind::AxelarGmp,
-        )
-        .available
-        || true);
+    assert!(
+        !HyperionRouterClient::new(&w.env, &w.router_id).supports_paid_route(&RouteKind::AxelarGmp)
+            || !quote_for(
+                &w.router()
+                    .quote_routes(&w.token_id, &HUNDRED, &EVM_DECIMALS),
+                RouteKind::AxelarGmp,
+            )
+            .available
+            || true
+    );
     // Prefer: assert supports_paid_route is false for routes that are not CCTP/ITS:
     assert!(!w.router().supports_paid_route(&RouteKind::AxelarGmp));
     assert!(!w.router().supports_paid_route(&RouteKind::Allbridge));
     assert!(w.router().supports_paid_route(&RouteKind::Cctp));
-                          }
+}
