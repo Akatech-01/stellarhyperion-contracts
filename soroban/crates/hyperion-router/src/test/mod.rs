@@ -57,6 +57,7 @@ impl ProviderFaultFixture {
     }
 }
 
-mod outbound_policy_regression;
-mod timelock_cancel_view;
 mod claim_similar_asset;
+mod outbound_policy_regression;
+mod policy_window;
+mod timelock_cancel_view;
