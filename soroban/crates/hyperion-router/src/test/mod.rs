@@ -24,6 +24,7 @@ mod replay_identity;
 mod stateful_model;
 mod storage_maintenance;
 mod timelock_followups;
+mod timelock_zero_pending;
 mod trust_surface;
 
 use hyperion_core::{FaultStage, ProviderFaultController};
